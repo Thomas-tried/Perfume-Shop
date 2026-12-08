@@ -1,0 +1,449 @@
+/* ============================================================
+   NAVBAR + HOME HERO + BASKET (minimalist)
+   ============================================================ */
+
+.promo-bar {
+  background: var(--roast);
+  color: var(--camel);
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+}
+
+.other-navbar {
+  background: var(--bg);
+}
+
+/* home: the page colour fades into the colours of the photo */
+.home-navbar {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    to bottom,
+    #e3d4c1 0%,
+    #e1d3c0 45%,
+    #e7ddd1 80%,
+    var(--bg) 100%
+  );
+}
+
+.home-navbar .hero-art {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  bottom: 0;
+  width: 44%;
+  background-image: url("../../public/images/hero.jpg");
+  background-size: cover;
+  background-position: center 30%;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 22%),
+    linear-gradient(to top, transparent 0%, #000 14%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 22%),
+    linear-gradient(to top, transparent 0%, #000 14%);
+  mask-composite: intersect;
+}
+
+.home-navbar .navbar-container {
+  position: relative;
+  z-index: 1;
+}
+
+.other-navbar {
+  border-bottom: 1px solid var(--line);
+}
+
+.home-navbar .navbar-container,
+.other-navbar .navbar-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-navbar .menu,
+.other-navbar .menu {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 0;
+}
+
+.brand-word {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.home-navbar .links,
+.other-navbar .links {
+  flex-direction: row;
+  align-items: center;
+  gap: 34px;
+}
+
+.home-navbar .hover-line a,
+.other-navbar .hover-line a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding-bottom: 4px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.home-navbar .hover-line a:hover,
+.other-navbar .hover-line a:hover,
+.home-navbar .hover-line a.underline,
+.other-navbar .hover-line a.underline {
+  border-bottom-color: var(--ink);
+}
+
+.home-navbar .links .MuiIconButton-root img,
+.other-navbar .links .MuiIconButton-root img {
+  width: 22px;
+  height: 22px;
+  filter: brightness(0);
+}
+
+.home-navbar .user-avatar,
+.other-navbar .user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+  border: 1px solid var(--line);
+}
+
+/* ---------- Home hero ---------- */
+
+.home-navbar .header-frame {
+  align-items: flex-start;
+  max-width: 540px;
+  padding: 96px 0 140px;
+}
+
+.hero-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.home-navbar .head-main-txt {
+  margin: 24px 0 28px;
+  font-family: var(--font-display);
+  font-size: clamp(52px, 9vw, 104px);
+  font-weight: 300;
+  line-height: 1.02;
+}
+
+.home-navbar .wel-txt {
+  max-width: 440px;
+  margin-bottom: 48px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.hero-link,
+button.hero-link {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  padding: 0 0 4px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+button.hero-link-quiet {
+  border-bottom-color: transparent;
+  color: var(--muted);
+}
+
+button.hero-link-quiet:hover {
+  color: var(--ink);
+}
+
+/* ---------- Basket (cart popup) ---------- */
+
+.basket-frame {
+  width: 380px;
+  padding: 20px 22px;
+  background: var(--surface);
+  font-family: var(--font-body);
+}
+
+.basket-frame .all-check-box {
+  margin-bottom: 12px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.basket-frame .orders-wrapper {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.basket-frame .basket-info-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.basket-info-box .cancel-btn {
+  order: -1;
+  cursor: pointer;
+  color: var(--muted);
+  display: flex;
+}
+
+.basket-info-box .product-img {
+  width: 46px;
+  height: 58px;
+  object-fit: cover;
+  background: var(--tile);
+}
+
+.basket-info-box .product-name {
+  flex: 1;
+  font-size: 15px;
+}
+
+.basket-info-box .product-price {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.basket-info-box .col-2 {
+  display: flex;
+  gap: 4px;
+}
+
+.basket-info-box .add,
+.basket-info-box .remove {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.basket-info-box .add:hover,
+.basket-info-box .remove:hover {
+  border-color: var(--ink);
+}
+
+.basket-frame .basket-order {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.basket-order .price {
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .home-navbar .menu,
+  .other-navbar .menu {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .home-navbar .links,
+  .other-navbar .links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px 24px;
+  }
+
+  .home-navbar .header-frame {
+    padding: 56px 0 80px;
+  }
+
+  .home-navbar .hero-art {
+    width: 100%;
+    opacity: 0.22;
+  }
+
+  .basket-frame {
+    width: 300px;
+  }
+}
+
+/* ---------- Login / Signup popup ---------- */
+
+.auth-card {
+  display: flex;
+  width: 780px;
+  max-width: 92vw;
+  min-height: 460px;
+  background: var(--bg);
+  outline: none;
+  box-shadow: 0 30px 80px -20px rgba(40, 11, 15, 0.5);
+}
+
+.auth-art {
+  position: relative;
+  flex: 0 0 42%;
+  display: flex;
+  align-items: flex-end;
+  background-color: var(--roast);
+  background-image:
+    linear-gradient(
+      to top,
+      rgba(40, 11, 15, 0.92) 0%,
+      rgba(40, 11, 15, 0.35) 45%,
+      rgba(40, 11, 15, 0) 70%
+    ),
+    url("../../public/images/hero.jpg");
+  background-size: cover;
+  background-position: 30% 35%;
+}
+
+.auth-art-text {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+}
+
+.auth-brand {
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--camel);
+}
+
+.auth-tagline {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--bg);
+}
+
+.auth-note {
+  margin-top: 14px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--camel);
+}
+
+.auth-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  padding: 48px 44px;
+}
+
+.auth-form .auth-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.auth-form h2 {
+  margin: -12px 0 6px;
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.auth-form .MuiFormLabel-root {
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.auth-form .MuiFormLabel-root.Mui-focused {
+  color: var(--ink);
+}
+
+.auth-form .MuiInputBase-input {
+  padding: 8px 0 6px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--ink);
+}
+
+.auth-form .MuiInput-underline::before {
+  border-bottom-color: var(--line);
+}
+
+.auth-form .MuiInput-underline::after {
+  border-bottom-color: var(--ink);
+}
+
+.auth-form .auth-submit {
+  margin-top: 8px;
+  padding: 14px 24px;
+}
+
+.auth-form .auth-switch {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.auth-form .auth-switch button {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  background: none;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .auth-art {
+    display: none;
+  }
+
+  .auth-form {
+    padding: 36px 28px;
+  }
+}
