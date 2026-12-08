@@ -1,0 +1,117 @@
+/* ============================================================
+   PERFUME SHOP DESIGN TOKENS
+   Change the colours here and the whole site follows.
+   ============================================================ */
+:root {
+  /* THE PALETTE */
+  --camel: #C6B39A; /* Camel Coat */
+  --boho: #7B694E; /* Boho */
+  --rubine: #6D3A3C; /* Rubine */
+  --tamarind: #361319; /* Tamarind */
+  --roast: #280B0F; /* Italian Roast */
+
+  /* how the palette is used (change these to restyle the site) */
+  --ink: var(--roast); /* text */
+  --bg: #F4EFE7; /* page background (a light tint of Camel Coat) */
+  --surface: #FBF8F3; /* cards, forms */
+  --muted: var(--boho); /* grey-brown text */
+  --line: #DDD1BF; /* thin lines */
+  --tile: #E7DDCE; /* empty picture panels */
+  --accent: var(--rubine); /* small highlights */
+  --button: var(--tamarind); /* main buttons */
+
+  /* old names, kept so every page follows the new colours */
+  --espresso: var(--ink);
+  --espresso-deep: var(--roast);
+  --espresso-soft: #3B1319;
+  --cream: var(--bg);
+  --cream-deep: var(--tile);
+  --paper: var(--surface);
+  --paprika: var(--button);
+  --paprika-dark: var(--rubine);
+  --paprika-light: var(--camel);
+  --muted-on-dark: var(--camel);
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-lg: 2px;
+  --radius-md: 2px;
+  --shadow-sm: none;
+  --shadow-md: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--rubine);
+  color: var(--bg);
+}
+
+a {
+  color: inherit;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+    monospace;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+/* popup backdrops (login modal + alerts) */
+body .MuiBackdrop-root:not(.MuiBackdrop-invisible) {
+  background-color: rgba(40, 11, 15, 0.5);
+}
+
+/* page titles (Orders, My page, Help) */
+.page-heading {
+  margin: 0;
+  padding: 48px 0 28px;
+  font-family: var(--font-display);
+  font-size: 60px;
+  font-weight: 300;
+  line-height: 1;
+  border-bottom: 1px solid var(--line);
+}
+
+/* tabs (Orders, Help): plain text with a thin underline */
+.table_list .MuiTab-root {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+.table_list .MuiTab-root.Mui-selected {
+  color: var(--ink);
+}
+
+.table_list .MuiTabs-indicator {
+  background-color: var(--ink);
+  height: 1px;
+}
+
+@media (max-width: 800px) {
+  .page-heading {
+    font-size: 42px;
+    padding-top: 32px;
+  }
+}

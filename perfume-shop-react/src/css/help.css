@@ -1,0 +1,118 @@
+/* ============================================================
+   HELP PAGE (minimalist)
+   ============================================================ */
+
+.help-page {
+  background: var(--bg);
+  padding-bottom: 40px;
+}
+
+.help-page .help-container {
+  padding-top: 8px;
+}
+
+.help-page .MuiTabPanel-root {
+  padding: 24px 0 0;
+}
+
+/* terms */
+
+.help-page .rules-frame {
+  max-width: 760px;
+}
+
+.help-page .rules-frame p {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+/* faq */
+
+.help-page .accordion-menu {
+  max-width: 760px;
+}
+
+.help-page .accordion-menu .MuiAccordion-root {
+  background: transparent;
+  box-shadow: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.help-page .accordion-menu .MuiAccordion-root:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+
+.help-page .accordion-menu .MuiAccordion-root::before {
+  display: none;
+}
+
+.help-page .accordion-menu .MuiAccordionSummary-root {
+  padding: 8px 0;
+}
+
+.help-page .accordion-menu .MuiAccordionSummary-content p {
+  font-size: 19px;
+}
+
+.help-page .accordion-menu .MuiAccordionDetails-root {
+  padding: 0 0 20px;
+}
+
+.help-page .accordion-menu .MuiAccordionDetails-root p {
+  color: var(--muted);
+  max-width: 560px;
+}
+
+/* contact */
+
+.help-page .admin-letter-container {
+  max-width: 640px;
+  padding: 36px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.help-page .admin-letter-frame span {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 300;
+}
+
+.help-page .admin-letter-frame p {
+  margin: 8px 0 28px;
+  color: var(--muted);
+}
+
+.help-page .admin-input-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.help-page .admin-input-box label {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.help-page .admin-input-box input,
+.help-page .admin-input-box textarea {
+  width: 100%;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--ink);
+  outline: none;
+  resize: vertical;
+}
+
+.help-page .admin-input-box textarea {
+  min-height: 96px;
+}

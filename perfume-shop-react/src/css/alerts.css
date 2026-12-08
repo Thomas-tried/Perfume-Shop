@@ -1,0 +1,233 @@
+/* ============================================================
+   SWEETALERT2  (errors, success, warnings, toast)
+   espresso card · cream text · paprika actions
+   ============================================================ */
+
+body .swal2-container.swal2-backdrop-show {
+  background: rgba(40, 11, 15, 0.66);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.swal2-container .swal2-popup {
+  position: relative;
+  width: 27em;
+  max-width: 92vw;
+  padding: 2.4em 2em 2em;
+  overflow: hidden;
+  background: var(--paper, #F4EFE7);
+  color: var(--espresso, #280B0F);
+  border: 1px solid rgba(40, 11, 15, 0.12);
+  border-radius: 2px;
+  font-family: var(--font-body, system-ui, sans-serif);
+  box-shadow: none;
+}
+
+/* paprika ribbon on top of every alert */
+.swal2-container .swal2-popup::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #C6B39A, #280B0F, #C6B39A);
+}
+
+.swal2-container .swal2-popup.swal2-show {
+  animation: burakAlertIn 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+}
+
+.swal2-container .swal2-popup.swal2-hide {
+  animation: burakAlertOut 0.2s ease forwards;
+}
+
+.swal2-container .swal2-title {
+  padding: 0.3em 0 0;
+  color: var(--espresso, #280B0F);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.8em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.swal2-container .swal2-html-container {
+  margin: 0.7em 0 0;
+  padding: 0 0.4em;
+  color: var(--muted, #7B694E);
+  font-size: 1.02em;
+  line-height: 1.6;
+}
+
+.swal2-container .swal2-actions {
+  margin-top: 1.7em;
+  gap: 10px;
+}
+
+.swal2-container .swal2-styled {
+  margin: 0;
+  padding: 0.8em 1.9em;
+  border-radius: 2px;
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 0.95em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.swal2-container .swal2-styled:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.swal2-container .swal2-styled:focus {
+  box-shadow: none;
+}
+
+.swal2-container .swal2-styled.swal2-confirm {
+  color: #F4EFE7;
+  background: #280B0F;
+  box-shadow: none;
+}
+
+.swal2-container .swal2-styled.swal2-cancel {
+  color: #280B0F;
+  background: #E7DDCE;
+}
+
+.swal2-container .swal2-styled.swal2-deny {
+  color: #F4EFE7;
+  background: #280B0F;
+}
+
+.swal2-container .swal2-close {
+  color: #7B694E;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.swal2-container .swal2-close:hover {
+  color: #280B0F;
+  background: rgba(40, 11, 15, 0.1);
+}
+
+.swal2-container .swal2-timer-progress-bar {
+  background: #280B0F;
+}
+
+/* icons in the brand colours */
+.swal2-container .swal2-icon {
+  margin: 0.4em auto 0.6em;
+}
+
+.swal2-container .swal2-icon.swal2-error {
+  color: #280B0F;
+  border-color: #280B0F;
+}
+
+.swal2-container .swal2-icon.swal2-error [class^="swal2-x-mark-line"] {
+  background-color: #280B0F;
+}
+
+.swal2-container .swal2-icon.swal2-warning {
+  color: #280B0F;
+  border-color: #280B0F;
+}
+
+.swal2-container .swal2-icon.swal2-question,
+.swal2-container .swal2-icon.swal2-info {
+  color: #7B694E;
+  border-color: #7B694E;
+}
+
+.swal2-container .swal2-icon.swal2-success {
+  color: #5f7a3a;
+  border-color: rgba(95, 122, 58, 0.45);
+}
+
+.swal2-container .swal2-icon.swal2-success [class^="swal2-success-line"] {
+  background-color: #5f7a3a;
+}
+
+.swal2-container .swal2-icon.swal2-success .swal2-success-ring {
+  border-color: rgba(95, 122, 58, 0.3);
+}
+
+/* the success tick uses patches that must match the card colour */
+.swal2-container .swal2-icon.swal2-success [class^="swal2-success-circular-line"],
+.swal2-container .swal2-icon.swal2-success .swal2-success-fix {
+  background: var(--paper, #F4EFE7);
+}
+
+/* ---------- small toast (top right) ---------- */
+.swal2-container .swal2-popup.swal2-toast {
+  width: auto;
+  min-width: 18em;
+  padding: 0.9em 1.3em;
+  color: #F4EFE7;
+  background: #280B0F;
+  border: 1px solid rgba(244, 239, 231, 0.16);
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.swal2-container .swal2-popup.swal2-toast::before {
+  top: auto;
+  bottom: 0;
+  height: 4px;
+}
+
+.swal2-container .swal2-popup.swal2-toast .swal2-title {
+  margin: 0 0.6em;
+  color: #F4EFE7;
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 1em;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.swal2-container .swal2-popup.swal2-toast .swal2-icon {
+  margin: 0;
+}
+
+.swal2-container .swal2-popup.swal2-toast .swal2-icon.swal2-success [class^="swal2-success-circular-line"],
+.swal2-container .swal2-popup.swal2-toast .swal2-icon.swal2-success .swal2-success-fix {
+  background: #280B0F;
+}
+
+.swal2-container .swal2-popup.swal2-toast .swal2-icon.swal2-success {
+  color: #9db86b;
+  border-color: rgba(157, 184, 107, 0.45);
+}
+
+.swal2-container .swal2-popup.swal2-toast .swal2-icon.swal2-success [class^="swal2-success-line"] {
+  background-color: #9db86b;
+}
+
+.swal2-container .swal2-popup.swal2-toast .swal2-timer-progress-bar {
+  background: #C6B39A;
+}
+
+@keyframes burakAlertIn {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes burakAlertOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
