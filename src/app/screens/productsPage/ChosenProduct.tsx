@@ -69,7 +69,9 @@ export default function ChosenProduct(props: ChosenProductProps) {
   if (!chosenProduct) return null;
   return (
     <div className={"chosen-product"}>
-      <Box className={"title"}>Perfume</Box>
+      <Container>
+        <h1 className={"page-heading"}>Perfume</h1>
+      </Container>
       <Container className={"product-container"}>
         <Stack className={"chosen-product-slider"}>
           <Swiper
@@ -98,7 +100,8 @@ export default function ChosenProduct(props: ChosenProductProps) {
             <span className={"product-spec"}>
               {String(chosenProduct?.productConcentration ?? "")
                 .replace(/_/g, " ")
-                .toLowerCase()}{" "}
+                .toLowerCase()
+                .replace(/\b\w/g, (letter) => letter.toUpperCase())}{" "}
               · {chosenProduct?.productVolume} ml
             </span>
             <span className={"sold-by"}>Sold by {restaurant?.memberNick}</span>

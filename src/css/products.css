@@ -164,12 +164,11 @@
 
 .products-page .products .product-card .product-img {
   position: relative;
-  aspect-ratio: 4 / 5;
-  background-color: #ffffff;
-  background-size: contain;
+  aspect-ratio: 3 / 4;
+  background-color: var(--tile);
+  background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
-  border: 1px solid var(--line);
 }
 
 .products-page .products .product-img .product-sale {
@@ -309,48 +308,52 @@
 /* ---------- one perfume (detail page) ---------- */
 
 .products-page .chosen-product {
-  padding: 56px 0 0;
-}
-
-.products-page .chosen-product .title {
-  font-family: var(--font-display);
-  font-size: 44px;
-  font-weight: 300;
-  margin-bottom: 40px;
+  padding-bottom: 40px;
 }
 
 .products-page .chosen-product .product-container {
+  display: flex;
   flex-direction: row;
-  gap: 64px;
   align-items: flex-start;
+  gap: 72px;
+  padding-top: 48px;
 }
 
 .products-page .chosen-product .chosen-product-slider {
-  width: 50%;
+  flex: none;
+  width: 42%;
+  max-width: 480px;
+  --swiper-theme-color: var(--ink);
+  --swiper-navigation-size: 22px;
+}
+
+.products-page .chosen-product .swiper-area {
+  width: 100%;
   background: var(--tile);
 }
 
-.products-page .chosen-product .chosen-product-slider .swiper-area,
 .products-page .chosen-product .slider-image {
+  display: block;
   width: 100%;
-}
-
-.products-page .chosen-product .slider-image {
   aspect-ratio: 3 / 4;
   object-fit: cover;
 }
 
 .products-page .chosen-product .chosen-product-info {
-  width: 50%;
+  flex: 1;
+  min-width: 0;
+  padding-top: 8px;
 }
 
 .products-page .chosen-product .info-box {
-  gap: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .products-page .chosen-product .info-box .product-name {
   font-family: var(--font-display);
-  font-size: 48px;
+  font-size: 56px;
   font-weight: 300;
   line-height: 1.05;
 }
@@ -359,23 +362,27 @@
   font-size: 12px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent);
 }
 
 .products-page .chosen-product .info-box .product-desc {
+  max-width: 520px;
+  margin: 0;
   color: var(--muted);
 }
 
 .products-page .chosen-product .info-box .product-price {
   display: flex;
   justify-content: space-between;
-  padding: 16px 0;
+  padding: 18px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
+  font-size: 20px;
 }
 
 .products-page .chosen-product .button-box button {
   width: 100%;
+  padding: 14px 24px;
 }
 
 @media (max-width: 1000px) {
@@ -418,7 +425,6 @@
 /* ---------- perfume detail: extra lines ---------- */
 
 .products-page .chosen-product .info-box .product-spec {
-  text-transform: capitalize;
   color: var(--muted);
 }
 
